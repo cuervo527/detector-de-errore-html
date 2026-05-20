@@ -4,37 +4,37 @@ Marca cada punto cuando lo completes.
 
 ## Apertura del proyecto
 
-- [ ] Descomprimí el ZIP.
-- [ ] Abrí la carpeta en VS Code.
-- [ ] Leí el archivo `README.md`.
-- [ ] Abrí `app-con-errores/index.html`.
+- [x] Descomprimí el ZIP.
+- [x] Abrí la carpeta en VS Code.
+- [x] Leí el archivo `README.md`.
+- [x] Abrí `app-con-errores/index.html`.
 
 ## Diagnóstico
 
-- [ ] Abrí la consola del navegador.
-- [ ] Revisé la pestaña Network / Red.
-- [ ] Identifiqué errores de rutas.
-- [ ] Identifiqué errores en HTML.
-- [ ] Identifiqué errores en CSS.
-- [ ] Identifiqué errores en JavaScript.
-- [ ] Clasifiqué los errores en la bitácora.
+- [x] Abrí la consola del navegador.
+- [x] Revisé la pestaña Network / Red.
+- [x] Identifiqué errores de rutas.
+- [x] Identifiqué errores en HTML.
+- [x] Identifiqué errores en CSS.
+- [x] Identifiqué errores en JavaScript.
+- [x] Clasifiqué los errores en la bitácora.
 
 ## Corrección
 
-- [ ] Corregí las rutas de CSS y JS.
-- [ ] Corregí etiquetas HTML mal cerradas.
-- [ ] Corregí propiedades CSS mal escritas.
-- [ ] Corregí los IDs que no coincidían.
-- [ ] Convertí valores de formulario a número.
-- [ ] Corregí totales y promedios.
-- [ ] Corregí la lógica de alertas.
-- [ ] Probé con datos del CSV.
+- [x] Corregí las rutas de CSS y JS.
+- [x] Corregí etiquetas HTML mal cerradas.
+- [x] Corregí propiedades CSS mal escritas.
+- [x] Corregí los IDs que no coincidían.
+- [x] Convertí valores de formulario a número.
+- [x] Corregí totales y promedios.
+- [x] Corregí la lógica de alertas.
+- [x] Probé con datos del CSV.
 
 ## Evidencias
 
-- [ ] Completé la bitácora.
-- [ ] Respondí el micro-quiz.
-- [ ] Revisé el glosario.
-- [ ] Tomé captura de la página funcionando.
-- [ ] Tomé captura de la consola sin errores críticos.
-- [ ] Respondí la reflexión final.
+- [x] Completé la bitácora.
+- [x] Respondí el micro-quiz.
+- [x] Revisé el glosario.
+- [x] Tomé captura de la página funcionando.
+- [x] Tomé captura de la consola sin errores críticos.
+- [x] Respondí la reflexión final.

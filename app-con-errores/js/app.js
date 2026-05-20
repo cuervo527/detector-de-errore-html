@@ -3,8 +3,7 @@
 
 const registros = [];
 
-const form = document.getElementById("formRegistro");
-
+const form = document.getElementById("form-registro");
 
 const fechaInput = document.getElementById("fecha");
 const lecheInput = document.getElementById("leche-litros");
@@ -25,13 +24,11 @@ const grafico = document.getElementById("grafico-leche");
 form.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
-  const fecha = fechaInput.value;
-
-  
-  const leche = lecheInput.value;
-  const maiz = maizInput.value;
-  const lluvia = lluviaInput.value;
-  const observacion = observacionInput.value;
+  const fecha = fechaInput.value.trim();
+  const leche = parseFloat(lecheInput.value) || 0;
+  const maiz = parseFloat(maizInput.value) || 0;
+  const lluvia = parseFloat(lluviaInput.value) || 0;
+  const observacion = observacionInput.value.trim();
 
   if (fecha === "") {
     alert("Debes ingresar el día o la fecha.");
@@ -48,23 +45,28 @@ form.addEventListener("submit", function (evento) {
 });
 
 function actualizarResumen() {
-  // ERROR INTENCIONAL 15: si leche y maíz son texto, estos cálculos fallan o concatenan.
   const totalLeche = registros.reduce((acumulado, item) => acumulado + item.leche, 0);
   const totalMaiz = registros.reduce((acumulado, item) => acumulado + item.maiz, 0);
-
-  // ERROR INTENCIONAL 16: divide siempre entre 6, pero los registros pueden ser 1, 2, 7, etc.
-  const promedioLeche = totalLeche / 6;
-  const promedioMaiz = totalMaiz / 6;
+  const promedioLeche = totalLeche / registros.length;
+  const promedioMaiz = totalMaiz / registros.length;
 
   totalLecheSalida.textContent = totalLeche.toFixed(2) + " L";
   promedioLecheSalida.textContent = promedioLeche.toFixed(2) + " L";
   totalMaizSalida.textContent = totalMaiz.toFixed(2) + " kg";
   promedioMaizSalida.textContent = promedioMaiz.toFixed(2) + " kg";
 
- 
-  if (promedioLeche > 25) {
+  const alertaLecheBaja = promedioLeche < 25;
+  const alertaLluviaAlta = registros.some((item) => item.lluvia >= 20);
+
+  if (alertaLecheBaja && alertaLluviaAlta) {
+    resultado.textContent = "Alerta: producción baja y lluvia alta. Revisa las condiciones del día.";
+    resultado.className = "resultado critico";
+  } else if (alertaLecheBaja) {
     resultado.textContent = "Alerta: la producción de leche está baja.";
     resultado.className = "resultado critico";
+  } else if (alertaLluviaAlta) {
+    resultado.textContent = "Alerta: lluvia alta. Protege la cosecha.";
+    resultado.className = "resultado alerta";
   } else {
     resultado.textContent = "Producción normal. Continúa registrando datos.";
     resultado.className = "resultado";
@@ -78,9 +80,9 @@ function actualizarTabla() {
     const fila = document.createElement("tr");
     fila.innerHTML = `
       <td>${item.fecha}</td>
-      <td>${item.leche} L</td>
-      <td>${item.maiz} kg</td>
-      <td>${item.lluvia} mm</td>
+      <td>${item.leche.toFixed(2)} L</td>
+      <td>${item.maiz.toFixed(2)} kg</td>
+      <td>${item.lluvia.toFixed(2)} mm</td>
       <td>${item.observacion}</td>
     `;
     tabla.appendChild(fila);
@@ -94,11 +96,10 @@ function actualizarGrafico() {
     const barra = document.createElement("div");
     barra.className = "barra";
 
-   
-    const ancho = item.leche * 2;
+    const ancho = Math.max(4, item.leche * 2);
 
     barra.innerHTML = `
-      <strong>${item.fecha}: ${item.leche} L</strong>
+      <strong>${item.fecha}: ${item.leche.toFixed(2)} L</strong>
       <span style="width: ${ancho}px"></span>
     `;
 

@@ -236,7 +236,17 @@ Busca mensajes en rojo y responde:
 - ¿Qué elemento no fue encontrado?
 - ¿El error parece de sintaxis, ejecución, lógica o ruta?
 
----
+¿Qué archivo genera el error?  
+Los errores vienen de estilos.css y app.js dentro de la carpeta app-con-errores.
+
+¿Qué línea se menciona?  
+La consola marca index.html:1 para el CSS y app.js:1 para el JavaScript. Esto indica que el navegador intentó cargar esos archivos desde la primera línea de referencia en el HTML, pero falló.
+
+¿Qué elemento no fue encontrado?  
+El navegador no encontró los archivos app-con-errores/estilos.css y app-con-errores/app.js en las rutas especificadas. Por eso devuelve un 404 (Not Found) y además interpreta el archivo como text/html (una página de error en lugar de CSS/JS).
+
+¿El error parece de sintaxis, ejecución, lógica o ruta?  
+ Es un error de ruta: las rutas escritas en el index.html no coinciden con la estructura real de carpetas. El navegador intenta cargarlos, no los encuentra, y por eso lanza los errores de MIME type y 404.
 
 ### Paso 4: Revisión de HTML
 

@@ -8,15 +8,13 @@
   --borde: #d7e4dc;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   color: var(--texto);
-  backgroud-color: var(--fondo);
+  background-color: var(--fondo);
 }
 
 .encabezado {
@@ -26,10 +24,7 @@ body {
   background: linear-gradient(135deg, #185a37, #2c8c5a);
 }
 
-.encabezado h1 {
-  margin: 8px 0;
-  font-size: 2rem;
-}
+.encabezado h1 { margin: 8px 0; font-size: 2rem; }
 
 .etiqueta {
   display: inline-block;
@@ -40,11 +35,10 @@ body {
 }
 
 .contenedor {
-  widht: min(1100px, 94%);
+  width: min(1100px, 94%);
   margin: 24px auto;
   display: grid;
-  /* ERROR INTENCIONAL 8: propiedad CSS mal escrita */
-  grid-template-colums: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 18px;
 }
 
@@ -56,26 +50,15 @@ body {
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
 }
 
-.tarjeta-principal {
-  grid-column: 1 / -1;
-}
+.tarjeta-principal { grid-column: 1 / -1; }
 
-.ayuda {
-  color: #52616b;
-}
+.ayuda { color: #52616b; }
 
-form {
-  display: grid;
-  gap: 10px;
-}
+form { display: grid; gap: 10px; }
 
-label {
-  font-weight: bold;
-}
+label { font-weight: bold; }
 
-input,
-textarea,
-button {
+input, textarea, button {
   width: 100%;
   padding: 10px;
   border: 1px solid var(--borde);
@@ -83,9 +66,7 @@ button {
   font-size: 1rem;
 }
 
-textarea {
-  min-height: 70px;
-}
+textarea { min-height: 70px; }
 
 button {
   margin-top: 8px;
@@ -96,9 +77,7 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  background: #1e5d3e;
-}
+button:hover { background: #1e5d3e; }
 
 .indicadores {
   display: grid;
@@ -112,49 +91,25 @@ button:hover {
   background: var(--verde-claro);
 }
 
-.indicadores span {
-  display: block;
-  font-size: 0.9rem;
-}
+.indicadores span { display: block; font-size: 0.9rem; }
 
-.indicadores strong {
-  display: block;
-  margin-top: 6px;
-  font-size: 1.35rem;
-}
+.indicadores strong { display: block; margin-top: 6px; font-size: 1.35rem; }
 
-.resultado {
-  padding: 12px;
-  border-radius: 12px;
-  background: #f1f5f9;
-}
+.resultado { padding: 12px; border-radius: 12px; background: #f1f5f9; }
 
-.alerta {
-  background: #fff4d6;
-  border-left: 6px solid #d97706;
-}
+.alerta { background: #fff4d6; border-left: 6px solid #d97706; }
 
-.critico {
-  background: #ffe4e6;
-  border-left: 6px solid var(--rojo);
-}
+.critico { background: #ffe4e6; border-left: 6px solid var(--rojo); }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
+table { width: 100%; border-collapse: collapse; }
 
-th,
-td {
+th, td {
   border-bottom: 1px solid var(--borde);
   padding: 8px;
   text-align: left;
 }
 
-.grafico {
-  display: grid;
-  gap: 8px;
-}
+.grafico { display: grid; gap: 8px; }
 
 .barra {
   padding: 8px;
@@ -169,8 +124,4 @@ td {
   background: var(--verde);
 }
 
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #52616b;
-}
+footer { text-align: center; padding: 20px; color: #52616b; }
